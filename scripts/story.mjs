@@ -25,7 +25,11 @@ const frames = Math.ceil((last + tail) * FPS)
 
 // what the caption shows for a spoken word: lowercase, no punctuation except ? and !, numbers as written
 const show = (w) => String(w).toLowerCase().replace(/[“”"()[\],.;:]/g, '').replace(/^[-–—']+|[-–—']+$/g, '').replace(/[–—]/g, '')
-const SMALL = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'it', 'is', 'and', 'but', 'so', 'or', 'if', 'you', 'your', 'its', "it's", 'as', 'by', 'for', 'up', 'no', 'not', 'too', 'one', 'two', 'that', 'this', 'than', 'then', 'now', 'just', 'all', 'with', 'from', 'are', 'was', 'be', 'get', 'got', 'can', 'will', 'into', 'out', 'off', 'they', 'them', 'we', 'he', 'she', 'his', 'her', 'their', 'my', 'me', 'do', 'does', "don't", "can't", 'what', 'how', 'why'])
+const SMALL_EN = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'it', 'is', 'and', 'but', 'so', 'or', 'if', 'you', 'your', 'its', "it's", 'as', 'by', 'for', 'up', 'no', 'not', 'too', 'one', 'two', 'that', 'this', 'than', 'then', 'now', 'just', 'all', 'with', 'from', 'are', 'was', 'be', 'get', 'got', 'can', 'will', 'into', 'out', 'off', 'they', 'them', 'we', 'he', 'she', 'his', 'her', 'their', 'my', 'me', 'do', 'does', "don't", "can't", 'what', 'how', 'why'])
+// The small words of Indonesian: they join the word next to them on one caption.
+const SMALL_ID = new Set(['yang', 'di', 'ke', 'dan', 'atau', 'itu', 'ini', 'kalau', 'jika', 'ya', 'tidak', 'tak', 'dari', 'pada', 'untuk', 'dengan', 'akan', 'bisa', 'juga', 'lagi', 'saja', 'sudah', 'kamu', 'anda', 'kita', 'mereka', 'dia', 'ia', 'aku', 'saya', 'lalu', 'maka', 'jadi', 'tapi', 'tetapi', 'karena', 'agar', 'biar', 'oleh', 'si', 'para', 'satu', 'dua', 'apa', 'siapa', 'kenapa', 'mana', 'kok', 'sih', 'pun', 'setiap', 'semua', 'ada', 'adalah', 'telah', 'masih', 'belum', 'pernah', 'mau', 'harus', 'cuma', 'hanya', 'sama', 'lebih', 'sangat', 'terus', 'nah', 'tuh', 'dong', 'deh', 'lho'])
+const lang = String(settings.language ?? 'id').toLowerCase()
+const SMALL = lang === 'id' ? SMALL_ID : SMALL_EN
 const rows = []
 const ws = words.map((w) => ({...w, text: show(w.w)})).filter((w) => w.text)
 for (let i = 0; i < ws.length; i++) {

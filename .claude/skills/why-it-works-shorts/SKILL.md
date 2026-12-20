@@ -1,6 +1,6 @@
 ---
 name: why-it-works-shorts
-description: Why It Works Shorts. Make a vertical 3D explainer short in the "If you..." cause-and-effect format. The viewer is put into a small situation, a convincing first attempt fails on screen, and one missing detail (a hidden part, an offset, a reflex) changes the outcome; wide views, macro cutaways and a return to the same object; ink-outlined three.js models, one or two lowercase words of caption at a time, yellow labels, synthesised sound. Plain three.js in a browser, rendered to MP4 in this project folder; no image model and no API key. Covers pitching topics, the script, the voice (recording, raw recording with retakes, text-to-speech or the built-in stand-in), building the world in code tied to spoken words, the checks, sound and the final render. Use for "make a short", "pitch me ideas", "write the script", "why does X work", "what happens if you", "build the scene", "render the final", to set the project up or make its test video, or to continue a short in shorts/.
+description: Why It Works Shorts. Make a vertical 3D explainer short (25 to 120 s) in the "If you..." cause-and-effect format, Indonesian by default (English also works): the viewer is put into a small situation, a convincing first attempt fails on screen, and one missing detail changes the outcome. Ink-outlined three.js models, one or two lowercase words of caption at a time, yellow labels, synthesised sound; rendered to MP4 in this project folder, no image model and no API key. Covers pitching topics, the script, the voice (the user's wav or mp3 recording, a read with retakes, text-to-speech, or an English-only stand-in for drafts), building the world in code tied to spoken words, the checks, sound and the final render. Use for "make a short", "pitch me ideas", "write the script", "buat video pendek", "ide video", "naskah narasi", "render", to set the project up or make its test video, or to continue a short in shorts/.
 ---
 
 # Why It Works Shorts
@@ -11,6 +11,14 @@ script, voice and scene. Three guides go with this file: `references/writing.md`
 `references/look.md` (the picture, the camera, the captions, the sound) and `references/scene-api.md` (how a scene is
 written). Read them all before the first short.
 
+**Language.** The narration language is the `language` field of `shorts/<name>/short.json`: `node run.mjs new` writes
+`"id"` (Indonesian), the example is `"en"`. It decides the speech model (the multilingual `small` for Indonesian,
+`small.en` for English), the filler words the retake cleaner cuts, how number words are read and which small words
+share a caption. Talk to the user in the language they write in, and write the narration, the yellow labels and
+`SCRIPT.md` in the language of the video. The stand-in voice speaks English only: for an Indonesian short the user's
+recording is the voice (wav, mp3, m4a or flac). A rough read is enough to build the picture on; when the final read
+arrives, run `node run.mjs voice <name>` again and the picture re-times itself.
+
 The format was studied from three reference films. They are study material only: never copy their topics, lines or
 shots (`TOPICS_ALREADY_DONE.md` lists them), never use their footage, and never name their channel inside a short.
 
@@ -18,16 +26,23 @@ shots (`TOPICS_ALREADY_DONE.md` lists them), never use their footage, and never 
 project brings its own Python environment and its own FFmpeg: never call `python`, `npx` or `ffmpeg` yourself.
 `<name>` below is the short's name: lower-case letters and digits, such as `umbrella`.
 
-## How a short runs: three messages from the user, two stops
+## How a short runs: three messages from the user, two stops (and a third before a long render)
 
 1. **"Set it up"** (INSTALL.md): check the computer, install what is missing after a yes, ask whether to make the
    test video and, on a yes, make the full example. Stop.
 2. **"Pitch me ideas"**: section 1. Pitch, wait for the pick (a number is enough). Then section 2: research it, write
-   the script, show the narration and the flags. **Stop.** The user records it, or asks for the stand-in voice.
-3. **"Here is my recording"** (or "use the stand-in voice"): sections 3 to 7 **without stopping and without asking**:
-   word times, scene, self-check, stills, draft, fixes, sound, final render, full-size frames. Say in one line what
-   each stage produced. End with one report: the file, its length, what the checks found and what you fixed, and
-   what you could not check (you cannot hear the mix; you looked at stills, not the moving film).
+   the script, show the narration and the flags. **Stop.** The user records it (in English they may ask for the
+   stand-in voice instead).
+3. **"Here is my recording"** (or, English only, "use the stand-in voice"): sections 3 to 5 **without stopping and
+   without asking**: word times, scene, self-check, stills, draft, fixes. Then price the final render: run
+   `node run.mjs speed` once on a computer (under a minute) and multiply its seconds of rendering per second of video
+   by the length of the short. **If the final render would take more than about 15 minutes** (a long short, or any
+   short on a computer without a graphics card), **stop after the draft**: show `draft_sheet.jpg`, say what you fixed
+   and what you would still change, give the estimate, and wait for a yes (the user may want to change the story
+   first: that is far cheaper than a second final render). Otherwise carry on without asking: sound, final render,
+   full-size frames. Say in one line what each stage produced. End with one report: the file, its length, what the
+   checks found and what you fixed, and what you could not check (you cannot hear the mix; you looked at stills, not
+   the moving film).
 
 ## 0. Before the first short
 
@@ -52,9 +67,11 @@ holds rules earlier fixes taught.
     The advice must come from an official or expert source (police, coast guard, a national safety body), say where
     it applies, and never promise that it always works.
 - It must be buildable in code: rigid parts and simple shapes. A car, a road, a beach, a house are boxes and
-  cylinders; an animal is a few rounded shapes with eyes (`references/look.md`), at most one or two simple figures
-  per shot. Avoid topics whose explanation is chemistry, electricity or anything that cannot be drawn as parts or
-  bodies moving.
+  cylinders; an animal is a few rounded shapes with eyes (`references/look.md`). Use as many figures as the story
+  needs, and a crowd where the story is crowded (`references/look.md`, "Crowds"). Chemistry, electricity and other
+  things nobody can see are fine when they can be shown as parts, particles, flows or a physical analogy that moves (a
+  battery as a water tank, current as marbles in a pipe); say in `SCRIPT.md` that it is an analogy. Skip a topic only
+  when no honest picture of it can be drawn. Pitch in the user's language.
 - Never pitch what `TOPICS_ALREADY_DONE.md` lists. After the user picks, add the topic to its second list.
 - Check the key facts with a quick search before pitching anything you are unsure of.
 
@@ -62,13 +79,23 @@ holds rules earlier fixes taught.
 
 Read `references/writing.md`. The strict parts:
 
-- Second person, present tense. The first words open a condition: "If you...". Something moves before the noun is
+- Second person, present tense. The first words open a condition: "If you..." (Indonesian: "Kalau kamu...", "Kalau ada...", "Jika kamu..."). Something moves before the noun is
   finished. No greeting, no "in this video", no call to subscribe.
 - A convincing wrong attempt first, its failure shown, then the missing detail. Name a part only after the viewer has
   seen why it is needed. Save the last surprise for the end; finish on proof, a payoff or a return to the opening.
-- 25 to 60 seconds. At about 200 words a minute that is 85 to 200 words; 35 to 45 seconds is the sweet spot.
+- Length follows the story, 25 to 120 seconds. In English, at about 200 words a minute, that is 85 to 400 words. In
+  Indonesian start from about 130 words a minute (55 to 260 words): the words are longer, so this is only a starting
+  estimate; correct it from the user's first recording (words divided by minutes) and trim or extend the script
+  before building a long scene. A one-step
+  mechanism fits 35 to 45 s; a story with two or more rounds of try, fail and fix (or a decision with two played-out
+  choices) needs 60 to 100 s; the reference films run 75 to 119 s. Never cut the breath after a consequence or the
+  extra test just to hit a number: cut a tangent first. Check the limit of the platform it will be posted on. Without
+  a graphics card the render takes roughly an hour for each minute of video (measured: 29 min for 32 s), so run
+  `node run.mjs speed` and tell the user the estimate before building a long one.
 - Ordinary verbs the animator can show. Every sentence must change something on screen. A number only when the model
   can show it.
+- Indonesian narration: follow "Bahasa Indonesia" in `references/writing.md` (short spoken sentences, everyday verbs
+  instead of long affix chains, numbers written out as they are said).
 - Write `shorts/<name>/voice/READ_THIS.txt` (`node run.mjs new <name>` makes the folder): one sentence group per line,
   exactly what will be spoken, nothing else. Numbers as they are said.
 - Write `shorts/<name>/SCRIPT.md`: the narration, a beat table (cue word, what changes on screen, camera, sound),
@@ -79,13 +106,18 @@ Read `references/writing.md`. The strict parts:
 ## 3. Voice and word times
 
 Four kinds of voice, the user chooses:
-- A clean recording or a text-to-speech file: `shorts/<name>/voice/voice.mp3` (or .wav, .m4a, .flac).
-- A raw recording with retakes: `shorts/<name>/voice/voice_raw.mp3`. It is cleaned by itself (best take of every line).
+- A clean recording or a text-to-speech file: `shorts/<name>/voice/voice.wav` (or .mp3, .m4a, .flac).
+- A raw recording with retakes: `shorts/<name>/voice/voice_raw.wav`. It is cleaned by itself (best take of every line).
 - `node run.mjs voice <name>` times the recording lying there (`node run.mjs voice <name> <file>` copies a file into
   place first, `--raw` for a read with retakes). It prints `VOICE TIMED`. If it prints `MISSING LINES` or
   `LINES THAT DO NOT MATCH THE SCRIPT`, tell the user which lines and stop: never build on a voice that skipped lines.
-- The stand-in voice, for drafts and tests only: `node run.mjs standin <name>`. Its first use downloads 338 MB: say
-  so first. A video with the stand-in voice is a draft, never one to publish: say that in the report.
+- The first time a recording is timed, the speech model downloads (about 480 MB; Indonesian uses the multilingual
+  `small`): say so first. The timing uses the script's own spelling and lists the words it had to guess; look at that
+  list. Whisper can mishear Indonesian, so for hard audio (noise, fast speech) set the variable `WHISPER_MODEL=medium`
+  for the `voice` command (1.5 GB, slower).
+- The stand-in voice (English only; for any other language the command refuses), for drafts and tests only:
+  `node run.mjs standin <name>`. Its first use downloads 338 MB: say so first. A video with the stand-in voice is a
+  draft, never one to publish: say that in the report.
 
 Both write `shorts/<name>/voice/words.json` and `out/<name>/story.json` (frames and captions). The captions are made
 from the words by themselves.
@@ -103,12 +135,15 @@ Read `references/look.md` and `references/scene-api.md`, and read `shorts/exampl
 - **The drawn look is automatic:** the engine draws the navy lines and flat shading on every frame. Use plain
   materials and bright, warm mid-tones (`references/look.md`); never black or glossy surfaces.
 - **People come from `person.js`** (real proportions, clothes, hair, a drawn face), posed in `pose()` with
-  `man.set({...})`. Never build a person from loose balls and sticks.
+  `man.set({...})`. Never build a person from loose balls and sticks. A crowd is several `person()` calls with
+  different colours and slightly different timing (`references/look.md`, "Crowds").
 - **Tie every beat to a spoken word** with `story.cue('word')`. Show the action while the words are said: when the
   narration says it bumps, it bumps on "bump".
 - **The shots:** the first second already moves. Alternate a wide view (the whole object in its place), a close
-  demonstration and a cutaway (peel or move a cover, keep an outer edge in frame for scale). Return to the opening
-  object at the end. Hard cuts are fine at a new idea; a camera that settles as the important thing happens.
+  demonstration and a cutaway (peel or move a cover, keep an outer edge in frame for scale). End the way the story
+  wants: back on the opening object, changed or proven (the usual choice for a mechanism), or on a punchline
+  somewhere new (often right for a decision or an animal). Never force a loop. Hard cuts are fine at a new idea; a
+  camera that settles as the important thing happens.
 - **Text:** captions come by themselves. Yellow labels (`label`) for the rare word that names a part or a number,
   with an arrow from the label to the part, clear of the caption band.
 - **Sound:** list the effects in `sounds` at their cues (an impact, a click, a whoosh on a big camera move) and
@@ -118,7 +153,8 @@ Read `references/look.md` and `references/scene-api.md`, and read `shorts/exampl
 
 1. `node run.mjs selfcheck <name>`: poses the short every quarter second. It must print `SELF-CHECK: 0 problems`
    (a cue word missing from the script, a crash, a caption too wide, a sound outside the short). `STILL:` lines name
-   stretches where nothing moves for 2.5 s or more: make something move there.
+   stretches where nothing moves for 2.5 s or more: make something move there, unless the stillness is a chosen beat
+   (the breath after a consequence, a held reveal). Then leave it and say so in the report.
 2. `node run.mjs stills <name> --every 1.5` and **look at every sheet** it names (`out/<name>/a_sheet1.jpg`...). Look
    for: the hero too small or cut off (pull the camera back), parts passing through each other, a label off the edge
    or on the caption, something blocking the hero, ink lines lost on a dark background, a cue that lands before or
@@ -168,7 +204,8 @@ results written to the files it names, and the final render handed over with `::
   a seat about 0.5 m high) and finished: a whole body with doors, wheels, lights and windows. An open frame of rods
   looks unfinished; cut away a part only when the shot needs to see inside.
 - Few sound effects, and few noisy ones: whoosh, sweep, rumble, zip and splash are filtered noise and become a sandy
-  hiss when repeated. The self-check allows at most four, 3 s apart; use thud, click, pop, tick and ding for the rest.
+  hiss when repeated. The self-check allows four in a short up to 40 s and one more for every further 10 s, never two within 3 s;
+  use thud, click, pop, tick and ding for the rest.
 - A word that appears twice in the narration needs `cue(word, n)` or `cue(word, 1, after)`: the first match may be a
   line earlier, and every beat after it then lands in the wrong place.
 - Clamp a label by its measured width (not only its centre) and keep its arrow inside the frame; check the arrow's

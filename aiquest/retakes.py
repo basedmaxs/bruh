@@ -41,10 +41,15 @@ from aiquest.ffmpeg import need  # noqa: E402
 
 SR = 48000
 FRAME = 480  # 10 ms
-FILLERS = {'um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'ahh', 'hmm', 'hm', 'mm', 'mmm', 'eh', 'mhm'}
+FILLERS = {'um', 'umm', 'uh', 'uhh', 'uhm', 'er', 'erm', 'ah', 'ahh', 'hmm', 'hm', 'mm', 'mmm', 'eh', 'mhm',
+           # Indonesian (a filler is only cut when the script does not contain it at that place)
+           'em', 'emm', 'ehm', 'ee', 'eee', 'hem', 'anu'}
+# What the model is asked to write out, so the fillers can be cut instead of silently skipped.
+FILLER_PROMPT = {'en': 'Um, uh, so, the, uh, like.', 'id': 'Eh, em, anu, jadi, ya, gitu.'}
 # Spoken and written forms that should count as the same word.
 CANON = {'kilometers': 'km', 'kilometres': 'km', 'kilometer': 'km', 'centimeters': 'cm', 'centimetres': 'cm',
-         'percent': '%', 'okay': 'ok', 'tenth': 'x', '10th': 'x'}
+         'percent': '%', 'okay': 'ok', 'tenth': 'x', '10th': 'x',
+         'sentimeter': 'cm', 'persen': '%', 'oke': 'ok'}
 # The model writes numbers as digits ("130", "1588") where a script may spell them out ("one hundred and
 # thirty", "fifteen eighty-eight"), so both sides are turned into digits before they are compared.
 _UNITS = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen '
@@ -75,17 +80,55 @@ def _number(toks, i):
     return (j, total + cur) if j > i else (i, None)
 
 
-def _digits(toks):
+_ID_UNITS = {w: i for i, w in enumerate('nol satu dua tiga empat lima enam tujuh delapan sembilan'.split())}
+
+
+def _number_id(toks, i):
+    """Indonesian number words from toks[i]: "sembilan puluh" 90, "seratus dua puluh tiga" 123, "lima belas" 15,
+    "dua ribu dua puluh enam" 2026. Returns (index after them, value), or (i, None) when there are none."""
+    total = grp = 0      # total: thousands and millions done; grp: the group below a thousand
+    unit = None          # a single digit waiting for puluh / belas / ratus / ribu / juta
+    j = i
+    while j < len(toks):
+        t = toks[j]
+        if t in _ID_UNITS and unit is None:
+            unit = _ID_UNITS[t]
+        elif t == 'sepuluh' and unit is None:
+            grp += 10
+        elif t == 'sebelas' and unit is None:
+            grp += 11
+        elif t == 'belas' and unit is not None:
+            grp, unit = grp + 10 + unit, None
+        elif t == 'puluh' and unit is not None:
+            grp, unit = grp + unit * 10, None
+        elif t == 'seratus' and unit is None:
+            grp += 100
+        elif t == 'ratus' and unit is not None:
+            grp, unit = grp + unit * 100, None
+        elif t in ('ribu', 'juta') and (unit is not None or grp):
+            grp, unit = grp + (unit or 0), None
+            total, grp = total + grp * (1000 if t == 'ribu' else 1000000), 0
+        elif t in ('seribu', 'sejuta') and unit is None:
+            total += 1000 if t == 'seribu' else 1000000
+        else:
+            break
+        j += 1
+    if unit is not None:
+        grp += unit
+    return (j, total + grp) if j > i else (i, None)
+
+
+def _digits(toks, reader=_number):
     out, spelled, i = [], [], 0
     while i < len(toks):
-        j, val = _number(toks, i)
+        j, val = reader(toks, i)
         if val is None:
             out.append(toks[i])
             spelled.append(False)
             i += 1
             continue
-        # A year read as two numbers: "fifteen eighty-eight" is 1588, "ten sixty-six" is 1066.
-        if out and spelled[-1] and 10 <= int(out[-1]) <= 20 and 10 <= val <= 99 and j - i <= 2:
+        # A year read as two numbers: "fifteen eighty-eight" is 1588, "ten sixty-six" is 1066 (English only).
+        if reader is _number and out and spelled[-1] and 10 <= int(out[-1]) <= 20 and 10 <= val <= 99 and j - i <= 2:
             out[-1] += str(val)
             spelled[-1] = False
         else:
@@ -101,7 +144,8 @@ LEAD, TAIL = 0.3, 0.6
 
 
 def norm(s):
-    return [CANON.get(t, t) for t in _digits(re.findall(r"[a-z0-9%]+", s.lower().replace(',', '').replace('-', ' ')))]
+    reader = _number_id if models.language() == 'id' else _number
+    return [CANON.get(t, t) for t in _digits(re.findall(r"[a-z0-9%]+", s.lower().replace(',', '').replace('-', ' ')), reader)]
 
 
 def load(path, sr):
@@ -193,12 +237,16 @@ def whisper():
     return models.whisper()
 
 
+def filler_prompt():
+    return FILLER_PROMPT.get(models.language(), FILLER_PROMPT['en'])
+
+
 def transcribe_slice(a16, s, e, names):
     """Transcribe one short stretch on its own. Used when a take looks like it hides a restart."""
     seg = a16[int(s * 16000):int(e * 16000)]
-    res, _ = whisper().transcribe(seg, word_timestamps=True, language='en', beam_size=5, vad_filter=False,
-                                  condition_on_previous_text=False,
-                                  initial_prompt=f'Um, uh, so, the, uh, like. {names}'.strip())
+    res, _ = whisper().transcribe(seg, word_timestamps=True, language=models.speech_language(), beam_size=5,
+                                  vad_filter=False, condition_on_previous_text=False,
+                                  initial_prompt=f'{filler_prompt()} {names}'.strip())
     return [dict(w=w.word.strip(), t=round(w.start + s, 3), end=round(w.end + s, 3))
             for r in res for w in r.words if w.end > w.start]
 
@@ -236,11 +284,11 @@ def transcribe(a16, en, names):
             pieces.append((start, c))
             start = c
     # Fillers in the prompt make Whisper write them out instead of silently skipping them.
-    prompt = f'Um, uh, so, the, uh, like. {names}'.strip()
+    prompt = f'{filler_prompt()} {names}'.strip()
 
     def hear(seg, s, prompt):
-        res, _ = model.transcribe(seg, word_timestamps=True, language='en', beam_size=5, vad_filter=False,
-                                  condition_on_previous_text=False, initial_prompt=prompt)
+        res, _ = model.transcribe(seg, word_timestamps=True, language=models.speech_language(), beam_size=5,
+                                  vad_filter=False, condition_on_previous_text=False, initial_prompt=prompt)
         return [dict(w=w.word.strip(), t=round(w.start + s, 3), end=round(w.end + s, 3))
                 for r in res for w in r.words if w.end > w.start]
 

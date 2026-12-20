@@ -39,6 +39,13 @@ These palettes are working choices sampled by eye.
   linked segments that lag the body. Exaggerate the one body part the short is about (the woodpecker's tongue, the
   gecko's toe pads) and give it the yellow label. A car is a box body, a smaller cabin box, four cylinder wheels that
   turn with distance and two warm headlight discs. Keep proportions friendly and simple, never realistic.
+- **Crowds.** Use as many figures as the story needs; do not thin a crowded story to two people. Build each figure
+  with `person()` (different shirt, trousers, hair and skin colours, a few different heights) and drive the group from
+  one small function of the index `i` and time: the same walk or reaction, started a few frames apart, with a slightly
+  different speed or direction. Put the figures that carry the story (the one who acts, the one who reacts) in front,
+  posed individually, and let the rest of the crowd move simply behind them. Keep a clear gap around the hero and
+  its label, never let a front figure block the hero, and keep every figure a full body (no floating heads). Check
+  the sheets: a crowd that all moves in step looks like a copy; one that moves at random looks like noise.
 - Make the world remember consequences. Keep the wet trail, reset it explicitly, or show time passing. Change lighting, sky and window emission together. Fake cutaways that erase all surrounding context break the explanation.
 
 ## Two text layers
@@ -57,6 +64,7 @@ Start the read almost immediately. Use conversational emphasis and small pauses 
   a second view (overhead, a section, an inset) that shows what the first view could not.
 - The middle alternates: a close demonstration, a wider proof, a return to the close evidence with one new fact.
 - Two of the three films end on their opening set with motion running across the end; one ends somewhere new on a
-  punchline. Do not force a loop.
+  punchline. Do not force a loop. Pick the ending by the story: back on the opening object, changed or proven, for a
+  mechanism; somewhere new on a punchline for a decision, a warning or an animal.
 - Caption groups change every 10 to 25 frames; a partly revealed pair can sit left of centre until its second word
   arrives.

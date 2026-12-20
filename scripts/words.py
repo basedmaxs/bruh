@@ -9,9 +9,11 @@ from aiquest.ffmpeg import need
 audio, script, out = sys.argv[1:4]
 wav = os.path.join(tempfile.gettempdir(), f"ce-align-{os.getpid()}.wav")
 subprocess.run([need(), "-v", "error", "-y", "-i", audio, "-ac", "1", "-ar", "16000", wav], check=True)
-# English by default (the model small.en). For another language: set WHISPER_MODEL=small (the multilingual model)
-m = models.whisper(os.environ.get("WHISPER_MODEL"))
-segs, _ = m.transcribe(wav, word_timestamps=True, vad_filter=False)
+# The model and language follow AIQUEST_LANG (run.mjs sets it from short.json): English uses small.en, every other
+# language the multilingual small model. WHISPER_MODEL still overrides the model (e.g. medium for harder audio).
+name = models.speech_model_name(os.environ.get("WHISPER_MODEL"))
+m = models.whisper(name)
+segs, _ = m.transcribe(wav, word_timestamps=True, vad_filter=False, language=models.speech_language(name))
 heard = [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
 os.remove(wav)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())

@@ -41,7 +41,7 @@ const k = create(root, {pyMin: 10, pyMax: 12})
 const EXAMPLE = 'example'
 const SLUG_HINT = 'lower-case letters and digits, starting with a letter'
 const STANDIN_SPEED = '1.1' // the format reads at about 200 words a minute
-const TYPICAL_SECONDS = 50
+const TYPICAL_SECONDS = 60
 const AUDIO = ['.mp3', '.wav', '.m4a', '.flac', '.ogg', '.opus', '.aac', '.aif', '.aiff', '.wma', '.mp4', '.mov', '.webm', '.mka']
 const rel = (p) => path.relative(root, p).split(path.sep).join('/')
 const readJson = (f) => {
@@ -52,6 +52,13 @@ const readJson = (f) => {
   }
 }
 const sha = (data) => crypto.createHash('sha1').update(data).digest('hex').slice(0, 16)
+
+/* The language of a short's narration: "language" in shorts/<name>/short.json. Indonesian ("id") when it is not */
+/* there, English ("en") for the example. The Python tools read it from AIQUEST_LANG (speech model, language, fillers). */
+const langOf = (slug) => String(readJson(path.join(root, 'shorts', slug, 'short.json'))?.language ?? 'id').toLowerCase()
+const applyLang = (slug) => {
+  process.env.AIQUEST_LANG = langOf(slug)
+}
 
 const dirs = (slug) => {
   const short = path.join(root, 'shorts', slug)
@@ -257,6 +264,8 @@ function standinWords(slug, data) {
 /** The stand-in voice for a short: standin.wav, standin.json and the same words.json a real voice gives. */
 async function makeStandin(slug, io) {
   const d = dirs(slug)
+  applyLang(slug)
+  if (langOf(slug) !== 'en') io.fail(`The stand-in voice speaks English only, and shorts/${slug} is in "${langOf(slug)}" (short.json). Record the narration instead: a rough read on a phone is enough to build the picture on. Then run: node run.mjs voice ${slug} <file>. When the final read arrives, run it again and the picture re-times itself.`)
   if (!scriptLines(slug).length) io.fail(`The script is empty. Write the lines to read into ${rel(d.script)} first.`)
   const code = await io.py(['aiquest/standin.py', d.script, d.standinWav, '--json', d.standinJson, '--speed', STANDIN_SPEED, '--lead', '0.15'])
   if (code !== 0) io.fail(`The stand-in voice failed (exit code ${code}). The reason is in the lines above.`)
@@ -275,9 +284,10 @@ async function makeStandin(slug, io) {
 
 /** `voice <name>`: the real voice that arrived last. A raw one is cleaned, then the clean file is timed. */
 async function realVoice(slug, io) {
+  applyLang(slug)
   const st = voiceState(slug)
   const pick = st.real[0]
-  if (!pick) io.fail(`There is no recording yet. Put it in shorts/${slug}/voice/ as voice.mp3 (a clean read or a text-to-speech file) or voice_raw.mp3 (a read with retakes), or name the file: node run.mjs voice ${slug} <file>. For a draft without a recording: node run.mjs standin ${slug}`)
+  if (!pick) io.fail(`There is no recording yet. Put it in shorts/${slug}/voice/ as voice.wav or voice.mp3 (a clean read or a text-to-speech file) or voice_raw.wav (a read with retakes), or name the file: node run.mjs voice ${slug} <file>.${langOf(slug) === 'en' ? ` For a draft without a recording: node run.mjs standin ${slug}` : ' There is no stand-in voice for this language: a rough read of the narration works as the draft.'}`)
   if (st.real.length > 1) io.say(`More than one recording is in shorts/${slug}/voice/. Using the one that was put there last: ${path.basename(pick.file)}`)
   if (!scriptLines(slug).length) io.fail(`The script is empty. Write the lines to read into ${rel(st.d.script)} first.`)
   const file = pick.kind === 'raw' ? await cleanRaw(slug, pick.file, io) : pick.file
@@ -294,7 +304,7 @@ async function realVoice(slug, io) {
 async function anyVoice(slug, io) {
   const st = voiceState(slug)
   const pick = st.all[0]
-  if (!pick) io.fail(`There is no voice yet. Put the recording in shorts/${slug}/voice/ as voice.mp3 (a read with retakes: voice_raw.mp3), or make a stand-in for a draft: node run.mjs standin ${slug}`)
+  if (!pick) io.fail(`There is no voice yet. Put the recording in shorts/${slug}/voice/ as voice.wav or voice.mp3 (a read with retakes: voice_raw.wav)${langOf(slug) === 'en' ? `, or make a stand-in for a draft: node run.mjs standin ${slug}` : '. There is no stand-in voice for this language: a rough read of the narration works as the draft'}`)
   if (pick.kind !== 'standin') {
     // already timed for this file and this script? then do not run the speech model again
     const words = readJson(st.d.words)
@@ -398,6 +408,7 @@ function stills(slug, args) {
 async function make(slug, opt = {}) {
   needPackages()
   needShort(slug)
+  applyLang(slug)
   if (!k.hasVenv()) k.die('The Python environment (.venv) is not there yet. Run: node run.mjs setup')
   if (opt.voice) placeVoice(slug, opt.voice, opt.raw)
   const draft = !!opt.draft
@@ -511,8 +522,8 @@ function newShort(slug) {
   if (!fs.existsSync(d.script)) fs.writeFileSync(d.script, '# One sentence group per line. Lines starting with # are not read. This is exactly what the voice says.\n')
   const sm = path.join(d.short, 'SCRIPT.md')
   if (!fs.existsSync(sm)) fs.writeFileSync(sm, `# ${slug}\n\n## Narration\n\n(the same lines as voice/READ_THIS.txt)\n\n## Beats\n\n| Cue word | What changes on screen | Camera | Sound |\n|---|---|---|---|\n\n## Sources\n\n## Flags\n`)
-  fs.writeFileSync(path.join(d.short, 'short.json'), JSON.stringify({tail: 1.2}, null, 1) + '\n')
-  console.log(`NEW SHORT: shorts/${slug}/ with scene.js (a starter scene to replace), voice/READ_THIS.txt (the script, empty), SCRIPT.md and short.json.`)
+  fs.writeFileSync(path.join(d.short, 'short.json'), JSON.stringify({tail: 1.2, language: 'id'}, null, 1) + '\n')
+  console.log(`NEW SHORT: shorts/${slug}/ with scene.js (a starter scene to replace), voice/READ_THIS.txt (the script, empty), SCRIPT.md and short.json (language "id" = Indonesian narration; set "en" for English, the only language with a stand-in voice).`)
 }
 
 /* ---------------------------------------------------------------- update an older project (run from _update/) */

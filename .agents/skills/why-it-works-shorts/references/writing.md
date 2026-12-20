@@ -23,6 +23,33 @@ The three sampled reads average roughly 200–208 transcript tokens per minute i
 - Use ordinary verbs that give the animator something to do. Replace “causes instability” with what tips, how far, and what it hits. Let a simple physical comparison carry an unfamiliar concept.
 - Use a number when the model can show scale, count, distance or a change. Save its label for the moment the number matters. Finish on proof, a payoff, or a spoken bridge that is grammatical when replayed.
 
+## Bahasa Indonesia
+
+For a short whose `short.json` says `"language": "id"` (the default of `node run.mjs new`). Write the narration the way
+a friendly person would say it to one other person, not the way a textbook would print it.
+
+- **Opening.** "Kalau kamu …", "Kalau ada …" or "Jika kamu …", then the agent, the verb and the object in the first
+  breath, exactly like the English "If you …". Use "kamu" throughout; use "Anda" only if the user asks for a formal
+  register, and keep one form for the whole short.
+- **Short sentences, everyday verbs.** Setup of 6 to 12 words, then a short reversal, then the action. Prefer
+  "dorong", "tarik", "jatuh", "kelihatan", "bisa" to long affixed or formal words ("memperlihatkan",
+  "mempertimbangkan", "merupakan", "dapat"). A long word is slow to say, takes a wide caption and is the first thing
+  a speech model mishears. Split a long clause with "tapi", "jadi", "sampai", "kecuali", "sekarang", "padahal"; avoid a
+  chain of "yang … yang …".
+- **Numbers as they are said**: "sembilan puluh", "dua ribu dua puluh enam", "satu koma lima", "lima belas persen".
+  Never digits in `READ_THIS.txt`. The timing tool reads Indonesian number words and counts a spoken "90" or "2026"
+  as the same words.
+- **Spell every word as it will be said.** An acronym is written as it is pronounced; one foreign term is written
+  one way everywhere (`READ_THIS.txt`, `SCRIPT.md`, `cue()`), in the form the user will actually say ("resleting" or
+  "zipper", not both). Names and foreign words are the ones the speech model may mishear: list them in `SCRIPT.md`.
+- **Cues use the spoken word with its affixes** ("menabrak", not "tabrak"), and a repeated word still needs
+  `cue(word, n)`.
+- **Length.** Plan about 130 words a minute as a starting estimate, then count the first recording (words divided by
+  minutes) and correct the script before building a long scene.
+- **Captions and labels.** Captions are one or two spoken words; prefer content words of 14 letters or fewer, because
+  the self-check flags a caption wider than the frame. Yellow labels are one short word in capitals ("KEPALA",
+  "LEHER", "90 DERAJAT").
+
 ## Worked example
 
 The example short in this folder (`shorts/example/`) is this format on one object: why a zipper slider closes one

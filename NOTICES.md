@@ -14,7 +14,7 @@ Everything in this package is original work made for it, except the parts below,
 
 - The stand-in voice is **Kokoro-82M v1.0** (Apache License 2.0), downloaded once on first use and run on this
   computer with onnxruntime. The way the model is called follows the kokoro-onnx project (MIT licence).
-- Recordings are timed with **faster-whisper** (MIT licence) and the Whisper small.en model (MIT licence).
+- Recordings are timed with **faster-whisper** (MIT licence) and the Whisper small.en model (English) or the multilingual Whisper small model (other languages, such as Indonesian), both MIT licence.
 - FFmpeg comes with the Python package imageio-ffmpeg (FFmpeg is LGPL/GPL; see https://ffmpeg.org/legal.html).
 
 ## Sound

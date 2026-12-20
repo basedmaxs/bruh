@@ -14,7 +14,8 @@ import os
 import sys
 import urllib.request
 
-SPEECH_MODEL = 'small.en'          # one size for every style
+SPEECH_MODEL = 'small.en'          # English narration
+SPEECH_MODEL_MULTI = 'small'       # any other language (same size, hears more than English)
 SPEECH_BYTES = 483_545_366
 STANDIN_VOICE = 'am_michael'       # one voice for every style
 _REL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
@@ -91,8 +92,29 @@ def fetch_kokoro():
     return d
 
 
+def language():
+    """Language of the narration: AIQUEST_LANG ("en", "id", ... or "auto"). run.mjs sets it from the short's
+    short.json ("language"). English when nothing says otherwise."""
+    return (os.environ.get('AIQUEST_LANG') or 'en').strip().lower() or 'en'
+
+
 def speech_model_name(override=None):
-    return override or os.environ.get('AIQUEST_WHISPER_MODEL') or SPEECH_MODEL
+    """An override, or AIQUEST_WHISPER_MODEL, or the English-only model for English and the multilingual
+    model for every other language."""
+    named = override or os.environ.get('AIQUEST_WHISPER_MODEL')
+    if named:
+        return named
+    return SPEECH_MODEL if language() == 'en' else SPEECH_MODEL_MULTI
+
+
+def speech_language(name=None):
+    """What to tell the speech model about the language: English-only models are always 'en'; otherwise the
+    narration language, or None (let the model detect it) for 'auto'."""
+    name = name or speech_model_name()
+    if name.endswith('.en') or name.startswith('distil'):
+        return 'en'
+    lang = language()
+    return None if lang == 'auto' else lang
 
 
 _SPEECH = {}

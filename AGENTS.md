@@ -5,7 +5,7 @@ convincing first attempt fails on screen, and one hidden detail changes the outc
 and flat paint drawn by the engine, people from person.js) on three.js models,
 wide views, macro cutaways and a return to the same object, one or two lowercase words of caption at a time, yellow
 labels on the parts that matter, the user's own voice and synthesised sound. 1080x1920 at 60 frames a second, 25 to
-60 seconds. Plain three.js in a browser, rendered to MP4. No image model, no account, no API key.
+120 seconds (the length follows the story). Plain three.js in a browser, rendered to MP4. No image model, no account, no API key.
 
 **For anything about a short (ideas, the script, the voice, the scene, the checks, a render, a fix), read the skill
 first and follow it step by step:**

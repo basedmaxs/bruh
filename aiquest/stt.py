@@ -21,7 +21,7 @@ def words(audio, prompt=None, model=None, offset=0.0):
     """audio: a file path, or mono float samples at 16 kHz."""
     a = samples(audio, 16000) if isinstance(audio, str) else audio
     name = models.speech_model_name(model)
-    lang = 'en' if name.endswith('.en') or name.startswith('distil') else None
+    lang = models.speech_language(name)
     segs, _ = models.whisper(model).transcribe(a, word_timestamps=True, language=lang, vad_filter=False, beam_size=5,
                                                condition_on_previous_text=False, initial_prompt=prompt or None)
     return [{'w': w.word.strip(), 't': round(w.start + offset, 3), 'end': round(w.end + offset, 3)}

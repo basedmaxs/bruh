@@ -6,7 +6,7 @@
   "description": "\"If you...\" 3D explainers: a first try fails on screen, one hidden detail changes the outcome. Ink-outlined models, cutaways, two-word captions.",
   "orientation": "vertical",
   "resolution": "1080x1920",
-  "length": "25–60 s",
+  "length": "25–120 s",
   "preview": "studio/preview.mp4",
   "platforms": [
     "win32",

@@ -210,9 +210,11 @@ window.selfcheck = (every = 0.25) => {
     if (!Array.isArray(s) || !Number.isFinite(s[0]) || typeof s[1] !== 'string') problems.push(`a sound is not [seconds, "type", gain]: ${JSON.stringify(s)}`)
     else if (s[0] < 0 || s[0] >= story.frames / fps) problems.push(`sound "${s[1]}" at ${s[0].toFixed(2)} s is outside the short`)
   }
-  // Filtered-noise effects turn into a sandy hiss when they repeat: at most 4 in a short, and never two within 3 s.
+  // Filtered-noise effects turn into a sandy hiss when they repeat: at most 4 in a short up to 40 s, one more for
+  // every further 10 s (a 90 s short may have 9), and never two within 3 s.
   const noisy = sounds.filter((s) => Array.isArray(s) && ['whoosh', 'sweep', 'rumble', 'zip', 'splash'].includes(s[1])).sort((a, b) => a[0] - b[0])
-  if (noisy.length > 4) problems.push(`${noisy.length} noisy effects (whoosh, sweep, rumble, zip, splash): keep at most 4, use thud, click, pop, tick or ding instead`)
+  const maxNoisy = Math.max(4, Math.ceil(story.frames / fps / 10))
+  if (noisy.length > maxNoisy) problems.push(`${noisy.length} noisy effects (whoosh, sweep, rumble, zip, splash): keep at most ${maxNoisy} in a ${(story.frames / fps).toFixed(0)} s short (4 up to 40 s, one more per 10 s after that), use thud, click, pop, tick or ding instead`)
   for (let i = 1; i < noisy.length; i++) if (noisy[i][0] - noisy[i - 1][0] < 3) problems.push(`noisy effects "${noisy[i - 1][1]}" and "${noisy[i][1]}" at ${noisy[i - 1][0].toFixed(2)} s and ${noisy[i][0].toFixed(2)} s are less than 3 s apart`)
   showCaptions = false
   const stepF = Math.max(1, Math.round(every * fps))
