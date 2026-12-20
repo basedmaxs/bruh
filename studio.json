@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "why-it-works-shorts-free",
+  "name": "Why It Works Shorts (free edition)",
+  "version": "1.0",
+  "description": "\"If you...\" 3D explainers: a first try fails on screen, one hidden detail changes the outcome. Ink-outlined models, cutaways, two-word captions.",
+  "orientation": "vertical",
+  "resolution": "1080x1920",
+  "length": "25–60 s",
+  "preview": "studio/preview.mp4",
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "gpu": "recommended",
+  "python": "shared",
+  "setup": {
+    "check": "node run.mjs check",
+    "install": "node run.mjs setup",
+    "steps": "node run.mjs setup --steps",
+    "speed": "node run.mjs speed",
+    "example": "node run.mjs example",
+    "shared": {
+      "npm": true,
+      "python": [
+        "requirements.txt"
+      ]
+    }
+  },
+  "stages": [
+    "pitch",
+    "script",
+    "voice",
+    "make"
+  ],
+  "pitchCount": 10,
+  "voice": [
+    "standin",
+    "recording",
+    "recording-raw",
+    "tts-file"
+  ],
+  "slug": "^(?!example$|engine$)[a-z][a-z0-9]*$",
+  "files": {
+    "script": "shorts/{slug}/voice/READ_THIS.txt",
+    "voice": {
+      "recording": "shorts/{slug}/voice/voice{ext}",
+      "recording-raw": "shorts/{slug}/voice/voice_raw{ext}",
+      "tts-file": "shorts/{slug}/voice/voice{ext}"
+    },
+    "voiceFormats": [
+      ".mp3",
+      ".wav",
+      ".m4a",
+      ".flac"
+    ]
+  },
+  "update": {
+    "keep": [
+      "TOPICS_ALREADY_DONE.md"
+    ],
+    "merge": [
+      ".claude/skills/why-it-works-shorts/SKILL.md",
+      "engine/ink.js",
+      "engine/player.js",
+      "engine/timing.js",
+      "engine/person.js",
+      "engine/paint.js"
+    ]
+  },
+  "output": "out/{slug}/{slug}.mp4",
+  "status": "node run.mjs status {slug}",
+  "lessons": "LESSONS.md",
+  "brief": "The short's name is the slug the studio gives you: use it as it is, and start it with node run.mjs new {slug} if shorts/{slug}/scene.js is not there yet. Pitch exactly ten topics and write them to the pitches file. The script the member edits and reads aloud is shorts/{slug}/voice/READ_THIS.txt (one sentence group per line); write SCRIPT.md beside it as the skill says. After ::wait script, read READ_THIS.txt again and treat it as final. Voice: when the member chose the stand-in, run node run.mjs standin {slug} (its first use downloads 338 MB: say so in a ::step line before you run it). Otherwise the studio has saved the recording as shorts/{slug}/voice/voice.* (a clean read or a text-to-speech file) or voice_raw.* (a read with retakes): run node run.mjs voice {slug}. If that prints MISSING LINES or LINES THAT DO NOT MATCH THE SCRIPT, stop with ::blocked and name those lines. Then write shorts/{slug}/scene.js, run node run.mjs selfcheck {slug} until it prints 0 problems, run node run.mjs stills {slug} --every 1.5 and look at every sheet, fix what is wrong, and run node run.mjs draft {slug} once and look at its sheet out/{slug}/draft_sheet.jpg (two frames a second). For the final render do not run node run.mjs make yourself: hand it to the studio with the ::render marker, as the STUDIO RULES say. The voice that was put into shorts/{slug}/voice/ last is the one make uses."
+}

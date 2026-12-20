@@ -1,0 +1,559 @@
+{
+ "source": "standin",
+ "engine": "Kokoro-82M v1.0",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "sample_rate": 24000,
+ "duration": 31.43,
+ "note": "STAND-IN VOICE: for drafts and tests only. Replace it with a real voice before publishing.",
+ "lines": [
+  {
+   "i": 0,
+   "text": "If you push two zipper rows straight together, they don't lock.",
+   "t": 0.15,
+   "end": 3.22,
+   "words": [
+    {
+     "w": "If",
+     "t": 0.15,
+     "end": 0.312
+    },
+    {
+     "w": "you",
+     "t": 0.312,
+     "end": 0.519
+    },
+    {
+     "w": "push",
+     "t": 0.519,
+     "end": 0.773
+    },
+    {
+     "w": "two",
+     "t": 0.773,
+     "end": 0.981
+    },
+    {
+     "w": "zipper",
+     "t": 0.981,
+     "end": 1.327
+    },
+    {
+     "w": "rows",
+     "t": 1.327,
+     "end": 1.581
+    },
+    {
+     "w": "straight",
+     "t": 1.581,
+     "end": 2.02
+    },
+    {
+     "w": "together,",
+     "t": 2.02,
+     "end": 2.458
+    },
+    {
+     "w": "they",
+     "t": 2.458,
+     "end": 2.712
+    },
+    {
+     "w": "don't",
+     "t": 2.712,
+     "end": 2.966
+    },
+    {
+     "w": "lock.",
+     "t": 2.966,
+     "end": 3.22
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "The teeth just bump.",
+   "t": 3.52,
+   "end": 4.7,
+   "words": [
+    {
+     "w": "The",
+     "t": 3.52,
+     "end": 3.761
+    },
+    {
+     "w": "teeth",
+     "t": 3.761,
+     "end": 4.11
+    },
+    {
+     "w": "just",
+     "t": 4.11,
+     "end": 4.405
+    },
+    {
+     "w": "bump.",
+     "t": 4.405,
+     "end": 4.7
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Each one has a head and a narrow neck.",
+   "t": 5,
+   "end": 7.26,
+   "words": [
+    {
+     "w": "Each",
+     "t": 5,
+     "end": 5.292
+    },
+    {
+     "w": "one",
+     "t": 5.292,
+     "end": 5.532
+    },
+    {
+     "w": "has",
+     "t": 5.532,
+     "end": 5.771
+    },
+    {
+     "w": "a",
+     "t": 5.771,
+     "end": 5.904
+    },
+    {
+     "w": "head",
+     "t": 5.904,
+     "end": 6.196
+    },
+    {
+     "w": "and",
+     "t": 6.196,
+     "end": 6.436
+    },
+    {
+     "w": "a",
+     "t": 6.436,
+     "end": 6.569
+    },
+    {
+     "w": "narrow",
+     "t": 6.569,
+     "end": 6.968
+    },
+    {
+     "w": "neck.",
+     "t": 6.968,
+     "end": 7.26
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "So slide one row down half a tooth.",
+   "t": 7.56,
+   "end": 9.78,
+   "words": [
+    {
+     "w": "So",
+     "t": 7.56,
+     "end": 7.759
+    },
+    {
+     "w": "slide",
+     "t": 7.759,
+     "end": 8.129
+    },
+    {
+     "w": "one",
+     "t": 8.129,
+     "end": 8.385
+    },
+    {
+     "w": "row",
+     "t": 8.385,
+     "end": 8.642
+    },
+    {
+     "w": "down",
+     "t": 8.642,
+     "end": 8.955
+    },
+    {
+     "w": "half",
+     "t": 8.955,
+     "end": 9.268
+    },
+    {
+     "w": "a",
+     "t": 9.268,
+     "end": 9.41
+    },
+    {
+     "w": "tooth.",
+     "t": 9.41,
+     "end": 9.78
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Now every head drops between two necks.",
+   "t": 10.08,
+   "end": 12.36,
+   "words": [
+    {
+     "w": "Now",
+     "t": 10.08,
+     "end": 10.321
+    },
+    {
+     "w": "every",
+     "t": 10.321,
+     "end": 10.67
+    },
+    {
+     "w": "head",
+     "t": 10.67,
+     "end": 10.965
+    },
+    {
+     "w": "drops",
+     "t": 10.965,
+     "end": 11.314
+    },
+    {
+     "w": "between",
+     "t": 11.314,
+     "end": 11.77
+    },
+    {
+     "w": "two",
+     "t": 11.77,
+     "end": 12.011
+    },
+    {
+     "w": "necks.",
+     "t": 12.011,
+     "end": 12.36
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Great. Now do that ninety times.",
+   "t": 12.66,
+   "end": 14.53,
+   "words": [
+    {
+     "w": "Great.",
+     "t": 12.66,
+     "end": 13.018
+    },
+    {
+     "w": "Now",
+     "t": 13.018,
+     "end": 13.265
+    },
+    {
+     "w": "do",
+     "t": 13.265,
+     "end": 13.458
+    },
+    {
+     "w": "that",
+     "t": 13.458,
+     "end": 13.76
+    },
+    {
+     "w": "ninety",
+     "t": 13.76,
+     "end": 14.173
+    },
+    {
+     "w": "times.",
+     "t": 14.173,
+     "end": 14.53
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "That's the slider's job.",
+   "t": 14.83,
+   "end": 16.22,
+   "words": [
+    {
+     "w": "That's",
+     "t": 14.83,
+     "end": 15.206
+    },
+    {
+     "w": "the",
+     "t": 15.206,
+     "end": 15.467
+    },
+    {
+     "w": "slider's",
+     "t": 15.467,
+     "end": 15.959
+    },
+    {
+     "w": "job.",
+     "t": 15.959,
+     "end": 16.22
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Inside, two tracks go in, the walls squeeze them half a tooth apart, and one locked track comes out.",
+   "t": 16.52,
+   "end": 22.53,
+   "words": [
+    {
+     "w": "Inside,",
+     "t": 16.52,
+     "end": 16.943
+    },
+    {
+     "w": "two",
+     "t": 16.943,
+     "end": 17.197
+    },
+    {
+     "w": "tracks",
+     "t": 17.197,
+     "end": 17.62
+    },
+    {
+     "w": "go",
+     "t": 17.62,
+     "end": 17.818
+    },
+    {
+     "w": "in,",
+     "t": 17.818,
+     "end": 18.015
+    },
+    {
+     "w": "the",
+     "t": 18.015,
+     "end": 18.269
+    },
+    {
+     "w": "walls",
+     "t": 18.269,
+     "end": 18.636
+    },
+    {
+     "w": "squeeze",
+     "t": 18.636,
+     "end": 19.116
+    },
+    {
+     "w": "them",
+     "t": 19.116,
+     "end": 19.426
+    },
+    {
+     "w": "half",
+     "t": 19.426,
+     "end": 19.737
+    },
+    {
+     "w": "a",
+     "t": 19.737,
+     "end": 19.878
+    },
+    {
+     "w": "tooth",
+     "t": 19.878,
+     "end": 20.245
+    },
+    {
+     "w": "apart,",
+     "t": 20.245,
+     "end": 20.611
+    },
+    {
+     "w": "and",
+     "t": 20.611,
+     "end": 20.865
+    },
+    {
+     "w": "one",
+     "t": 20.865,
+     "end": 21.119
+    },
+    {
+     "w": "locked",
+     "t": 21.119,
+     "end": 21.542
+    },
+    {
+     "w": "track",
+     "t": 21.542,
+     "end": 21.909
+    },
+    {
+     "w": "comes",
+     "t": 21.909,
+     "end": 22.276
+    },
+    {
+     "w": "out.",
+     "t": 22.276,
+     "end": 22.53
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Pull it back down, and this little wedge in the middle pushes between the teeth and pries them open.",
+   "t": 22.83,
+   "end": 28.11,
+   "words": [
+    {
+     "w": "Pull",
+     "t": 22.83,
+     "end": 23.098
+    },
+    {
+     "w": "it",
+     "t": 23.098,
+     "end": 23.268
+    },
+    {
+     "w": "back",
+     "t": 23.268,
+     "end": 23.536
+    },
+    {
+     "w": "down,",
+     "t": 23.536,
+     "end": 23.803
+    },
+    {
+     "w": "and",
+     "t": 23.803,
+     "end": 24.022
+    },
+    {
+     "w": "this",
+     "t": 24.022,
+     "end": 24.29
+    },
+    {
+     "w": "little",
+     "t": 24.29,
+     "end": 24.655
+    },
+    {
+     "w": "wedge",
+     "t": 24.655,
+     "end": 24.971
+    },
+    {
+     "w": "in",
+     "t": 24.971,
+     "end": 25.142
+    },
+    {
+     "w": "the",
+     "t": 25.142,
+     "end": 25.361
+    },
+    {
+     "w": "middle",
+     "t": 25.361,
+     "end": 25.725
+    },
+    {
+     "w": "pushes",
+     "t": 25.725,
+     "end": 26.09
+    },
+    {
+     "w": "between",
+     "t": 26.09,
+     "end": 26.504
+    },
+    {
+     "w": "the",
+     "t": 26.504,
+     "end": 26.723
+    },
+    {
+     "w": "teeth",
+     "t": 26.723,
+     "end": 27.039
+    },
+    {
+     "w": "and",
+     "t": 27.039,
+     "end": 27.258
+    },
+    {
+     "w": "pries",
+     "t": 27.258,
+     "end": 27.575
+    },
+    {
+     "w": "them",
+     "t": 27.575,
+     "end": 27.842
+    },
+    {
+     "w": "open.",
+     "t": 27.842,
+     "end": 28.11
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Same jacket. One fork. Two directions.",
+   "t": 28.41,
+   "end": 31.03,
+   "words": [
+    {
+     "w": "Same",
+     "t": 28.41,
+     "end": 28.779
+    },
+    {
+     "w": "jacket.",
+     "t": 28.779,
+     "end": 29.283
+    },
+    {
+     "w": "One",
+     "t": 29.283,
+     "end": 29.586
+    },
+    {
+     "w": "fork.",
+     "t": 29.586,
+     "end": 29.955
+    },
+    {
+     "w": "Two",
+     "t": 29.955,
+     "end": 30.257
+    },
+    {
+     "w": "directions.",
+     "t": 30.257,
+     "end": 31.03
+    }
+   ]
+  }
+ ],
+ "file": "standin.wav",
+ "bytes": 1508684,
+ "script": "4ce0dfb110fa109f"
+}

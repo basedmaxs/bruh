@@ -1,0 +1,36 @@
+# Writing and beats
+
+## What the format's films have in common (three reference films, studied frame by frame)
+
+The very first word opens a condition. By the time the listener has heard the noun, something is moving. A small, plausible assumption creates the story. The next sentence puts it under pressure. The narrator is matter-of-fact and slightly amused. The world supplies the joke.
+
+Write the last visual first. Then work backwards. What would somebody reasonably try? What would we see go wrong? What changes a single variable? Can a child describe the result with the sound off? If the next fact could be shuffled anywhere, connect it to the last action or cut it.
+
+The three sampled reads average roughly 200–208 transcript tokens per minute including pauses. At that rate budget about 100 words for 30 s, 150 for 45 s, 200 for 60 s or 300 for 90 s. These are starting points. Time a real read, keep a breath after a consequence, and cut an entire tangent before speeding up a reveal. Do not force a minute. The references run 75–119 s.
+
+## Choose a story shape
+
+**Mechanism.** Begin with the crudest version that might work. Test it in the first few seconds. One change solves a visible failure and introduces another. Alternate building a part with looking inside one. Return to the ordinary scale for a real test. Delay the technical name until the viewer knows why the part exists. Give the last fix a payoff in a new condition. For a loop, dismantle or return the hero on the last connective and let frame zero start the condition again.
+
+**Decision.** Put the viewer in motion. Show two intuitive choices and their consequences. Rewind or cut back to the same landmark. Change to a plan view for the comparison, then get close to the detail that resolves it. Play the alternate outcome as a dry visual joke. A clean ending can land better than a reset. For real-world advice verify the jurisdiction and each recommendation independently. Avoid turning a fictional counterexample into a guarantee.
+
+**Behavior.** Give the character a specific want, a repeated route and a distinctive gait. Let a well-meant change produce a mess. Explain the mess with a brief view where the viewer cannot usually look. Return to the same setting, now changed. Raise the stakes using a different time of day or season. Lead into an apparently inexplicable action, show the anatomy or sensory trick, then replay the action with the new information. Keep a fictional setup distinct from animal care guidance.
+
+## Sentence rhythm
+
+- Open directly with “If you…” or “If a…”. Put the agent, verb and object in the first breath. Omit channel introductions, promises to explain, and calls to subscribe unless requested.
+- A practical starting pattern is 6–14 words of setup, a short reversal, then an action. Vary it. A two-word reaction can be an entire beat. Use “but”, “so”, “until”, “except”, “now” when the logic needs them. Avoid a chain of interchangeable “then” sentences.
+- Use ordinary verbs that give the animator something to do. Replace “causes instability” with what tips, how far, and what it hits. Let a simple physical comparison carry an unfamiliar concept.
+- Use a number when the model can show scale, count, distance or a change. Save its label for the moment the number matters. Finish on proof, a payoff, or a spoken bridge that is grammatical when replayed.
+
+## Worked example
+
+The example short in this folder (`shorts/example/`) is this format on one object: why a zipper slider closes one
+way and opens the other. Read its `voice/READ_THIS.txt` (the narration, 93 words, about 32 s), `SCRIPT.md` (the beats
+and sources) and `scene.js` (every beat tied to a spoken word). It shows the shape in small: a convincing wrong
+attempt (rows pushed straight together bump), the missing detail named after the viewer has seen the failure (head and
+neck, half a tooth), a pull back to the real object, a cutaway that explains the hidden part, the reverse case, and a
+return to the same jacket.
+
+Before animating any script, check that the first failure, the fix and the hidden part each have a visible before and
+after.
