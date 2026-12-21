@@ -90,8 +90,10 @@ Read `references/writing.md`. The strict parts:
   mechanism fits 35 to 45 s; a story with two or more rounds of try, fail and fix (or a decision with two played-out
   choices) needs 60 to 100 s; the reference films run 75 to 119 s. Never cut the breath after a consequence or the
   extra test just to hit a number: cut a tangent first. Check the limit of the platform it will be posted on. Without
-  a graphics card the render takes roughly an hour for each minute of video (measured: 29 min for 32 s), so run
-  `node run.mjs speed` and tell the user the estimate before building a long one.
+  a graphics card the render is about 8 times slower than with one (10 to 30 minutes for the 32 s example, depending on the
+  processor), so run `node run.mjs speed` and tell the user the estimate before building a long one. To use many
+  processors at once, `.github/workflows/render.yml` renders a short in 20 parallel chunks on GitHub Actions (about 6 min
+  for the example).
 - Ordinary verbs the animator can show. Every sentence must change something on screen. A number only when the model
   can show it.
 - Indonesian narration: follow "Bahasa Indonesia" in `references/writing.md` (short spoken sentences, everyday verbs
@@ -167,7 +169,7 @@ Read `references/look.md` and `references/scene-api.md`, and read `shorts/exampl
 ## 6. Render
 
 - `node run.mjs make <name>`: voice, story, self-check, sound, the 1080x1920 render at 60 fps, the mix (-14 LUFS)
-  and a check of the finished file. It prints `STEP 1/8` to `STEP 8/8` and ends with `DONE out/<name>/<name>.mp4`
+  and a check of the finished file. It prints `STEP 1/7` to `STEP 7/7` and ends with `DONE out/<name>/<name>.mp4`
   or `FAILED at:`. `node run.mjs status <name>` shows how far it is.
 - Then look at three full-size frames of the finished file: `node run.mjs frames <name> <s1,s2,s3>` (the first
   failure, the cutaway, the ending). Small sheets hide faults.

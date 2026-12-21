@@ -37,7 +37,7 @@ export function create(root, cfg = {}) {
     return r;
   };
 
-  /** Node 20.19 or newer, or 22.12 or newer: Remotion's bundler needs it. */
+  /** Node 20.19 or newer, or 22.12 or newer: three.js and playwright-core need it. */
   function nodeCheck() {
     const [maj, min] = process.versions.node.split('.').map(Number);
     const ok = (maj === 20 && min >= 19) || (maj === 22 && min >= 12) || maj >= 23;

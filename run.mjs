@@ -15,7 +15,7 @@
 //                                           with retakes, which is cleaned first). A file you name is copied there.
 //   node run.mjs stills <name> <frames | --every 1.5> [--width 540] [--name a]
 //                                           check stills (frame numbers 30,120,210 or one every so many seconds),
-//                                           tiled on sheets: out/<name>/<name>_sheet1.jpg ...
+//                                           tiled on sheets: out/<name>/<name>_sheet1.jpg ... (<name> = --name, default a)
 //   node run.mjs selfcheck <name>           pose the short at every quarter second and print what is wrong
 //   node run.mjs draft <name>               the whole short at 360x640 with sound, fast: out/<name>/draft.mp4
 //   node run.mjs make <name>                the whole chain to out/<name>/<name>.mp4 at 1080x1920 (log: out/<name>/make.log)
@@ -113,7 +113,7 @@ function check() {
     }
   }
   const optional = [
-    ['Speech model that times a recording (484 MB)', !!st?.speech?.ready, '', 'it downloads by itself the first time a voice is timed'],
+    ['Speech model that times a recording (about 500 MB, English small.en or multilingual small)', !!st?.speech?.ready, '', 'it downloads by itself the first time a voice is timed'],
     ['Stand-in voice (338 MB)', !!st?.standin?.ready, '', 'it downloads by itself the first time node run.mjs standin runs'],
   ]
   return k.report(rows, optional, 'Make the example video: node run.mjs example')
@@ -133,7 +133,7 @@ function setup(stepsOnly) {
   }
   const n = k.nodeCheck()
   if (!n.ok) k.die(`Node.js ${n.version} is too old: this needs ${n.want}. Install the LTS version from https://nodejs.org, open a new terminal, run this again.`)
-  console.log('\n1/3 Node packages: three.js, playwright-core and two fonts (about 15 MB)')
+  console.log('\n1/3 Node packages: three.js, playwright-core and two fonts (about 40 MB)')
   k.installNode()
   console.log('\n2/3 Python environment in .venv: speech-to-text, the stand-in voice, FFmpeg')
   k.installPython(['requirements.txt'])

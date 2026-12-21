@@ -3,6 +3,7 @@
 //   node scripts/render.mjs video  <name> <width> <out.mp4>                          -> a silent H.264 video, 60 fps
 //   node scripts/render.mjs check  <name>                                            -> pose every quarter second, list problems
 //   node scripts/render.mjs info   <name>                                            -> frames, sound list, music, graphics device
+//                                            CHUNK_FROM=<first frame> CHUNK_TO=<end frame> renders only that part (see .github/workflows/render.yml)
 //   node scripts/render.mjs speed  <name> [--software]                               -> seconds of rendering per second of video
 //   node scripts/render.mjs serve  <name>                                            -> a local page to scrub the short (silent)
 // It serves the engine (engine/), the short's scene (shorts/<name>/scene.js and files next to it) and its story
@@ -12,7 +13,7 @@ import {spawn} from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import {once} from 'node:events'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 import {create} from '../aiquest/run-lib.mjs'
 import {findBrowser} from './browser.mjs'
 
@@ -81,13 +82,14 @@ if (mode === 'serve') {
 // ---------------------------------------------------------------- the browser
 const exe = findBrowser(k)
 if (!exe) k.die('No Chrome, Edge or Chromium was found. Install Google Chrome (or set CHROME_PATH to a Chrome, Edge or Chromium program) and run this again.')
-const {chromium} = await import(pathToUrl(pkg('playwright-core', 'index.mjs')))
-function pathToUrl(p) {
-  return 'file:///' + p.split(path.sep).join('/').replace(/^\/+/, '')
-}
-const flags = software
+const {chromium} = await import(pathToFileURL(pkg('playwright-core', 'index.mjs')).href)
+const flags0 = software
   ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu']
   : ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']
+// Chrome's sandbox cannot start inside CI runners (GitHub Actions, Ubuntu 24), containers or as root: switch it off there.
+// NO_SANDBOX=1 forces it off, NO_SANDBOX=0 keeps it on.
+const noSandbox = process.env.NO_SANDBOX ? process.env.NO_SANDBOX === '1' : !!process.env.CI || (process.getuid?.() === 0)
+const flags = noSandbox ? [...flags0, '--no-sandbox', '--disable-setuid-sandbox'] : flags0
 const width = Number(mode === 'video' ? rest[0] : mode === 'stills' ? rest[1] : mode === 'check' ? 180 : mode === 'speed' ? 1080 : 360)
 if (![180, 270, 360, 540, 720, 1080].includes(width)) k.die('Use a width of 180, 270, 360, 540, 720 or 1080 pixels.')
 let browser
@@ -147,24 +149,30 @@ try {
     const ffmpeg = process.env.AIQUEST_FFMPEG || 'ffmpeg'
     ff = spawn(ffmpeg, ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '60', '-vcodec', 'png', '-i', 'pipe:0',
       '-c:v', 'libx264', '-preset', 'fast', '-crf', width === 1080 ? '17' : '20', '-pix_fmt', 'yuv420p', '-r', '60', '-movflags', '+faststart', out], {stdio: ['pipe', 'inherit', 'inherit']})
-    let streamError = null
+    let streamError = null, spawnError = null
     ff.stdin.on('error', (e) => (streamError = e))
     const done = new Promise((resolve) => {
-      ff.on('error', (e) => resolve(e.message))
+      ff.on('error', (e) => {
+        spawnError = e
+        resolve(e.message)
+      })
       ff.on('close', (code) => resolve(code ?? 'stopped'))
     })
     const t1 = Date.now()
-    for (let f = 0; f < info.frames; f++) {
+    const from = Number(process.env.CHUNK_FROM ?? 0)
+    const to = Math.min(info.frames, Number(process.env.CHUNK_TO ?? info.frames))
+    for (let f = from; f < to; f++) {
       const buf = Buffer.from(await page.evaluate((i) => window.frame(i), f), 'base64')
+      if (spawnError) throw Error(`FFmpeg could not start (${ffmpeg}): ${spawnError.message}. Run: node run.mjs setup (or set AIQUEST_FFMPEG to an ffmpeg file).`)
       if (streamError || ff.exitCode !== null) throw streamError || Error('FFmpeg stopped early')
       if (!ff.stdin.write(buf)) await once(ff.stdin, 'drain')
-      if (f % 30 === 29 || f === info.frames - 1) console.log(`Rendered ${f + 1}/${info.frames}`)
+      if (f % 30 === 29 || f === to - 1) console.log(`Rendered ${f + 1}/${to}`)
     }
     ff.stdin.end()
     const code = await done
     if (code !== 0) throw Error('FFmpeg failed: ' + code)
     if (errors.length) throw Error(errors.join('\n'))
-    console.log(`VIDEO_DONE ${path.relative(root, out).split(path.sep).join('/')} ${info.frames} frames in ${((Date.now() - t1) / 1000).toFixed(0)} s (${info.gpu})`)
+    console.log(`VIDEO_DONE ${path.relative(root, out).split(path.sep).join('/')} ${to - from} frames in ${((Date.now() - t1) / 1000).toFixed(0)} s (${info.gpu})`)
   } else k.die('Unknown mode: ' + mode)
 } catch (e) {
   console.error(e.stack || String(e))

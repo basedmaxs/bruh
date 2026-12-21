@@ -1,0 +1,114 @@
+# Render a short on GitHub Actions, split into parallel chunks (a free runner has no graphics card, so one machine is slow).
+# Run it from the Actions tab: "render" -> Run workflow -> the short's name. The finished mp4 is the artifact "final".
+# It needs shorts/<name>/ and its voice (voice.wav, voice.mp3 or the stand-in voice.wav) committed to the repository.
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Name of the short (the folder in shorts/)
+        default: example
+      chunks:
+        description: How many parallel parts (at most 20)
+        default: '20'
+
+env:
+  CI: 'true'              # render.mjs switches Chrome's sandbox off when CI is set (it cannot start on these runners)
+  SLUG: ${{ inputs.slug || 'example' }}
+
+defaults:
+  run:
+    shell: bash           # bash with pipefail: a failing command in a pipe fails the step
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        run: |
+          N=${{ inputs.chunks || '20' }}
+          if [ "$N" -lt 1 ] || [ "$N" -gt 20 ]; then echo "chunks must be 1 to 20"; exit 1; fi
+          echo "parts=$(python3 -c "print(list(range($N)))")" >> "$GITHUB_OUTPUT"
+
+  chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      # Chrome is already on the runner. FFmpeg comes from pip (a static build), as in the project's own setup, so no apt.
+      - name: Install FFmpeg and the node packages
+        run: |
+          pip install -q imageio-ffmpeg==0.8.2
+          echo "AIQUEST_FFMPEG=$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+          npm ci --no-fund --no-audit
+          google-chrome --version
+      - run: node scripts/story.mjs "$SLUG"
+      - name: Render this part
+        run: |
+          FRAMES=$(jq .frames "out/$SLUG/story.json")
+          N=${{ inputs.chunks || '20' }}; I=${{ matrix.part }}
+          FROM=$(( FRAMES * I / N )); TO=$(( FRAMES * (I + 1) / N ))
+          echo "part $I of $N: frames $FROM to $TO of $FRAMES"
+          CHUNK_FROM=$FROM CHUNK_TO=$TO node scripts/render.mjs video "$SLUG" 1080 "out/$SLUG/chunk_$(printf %02d "$I").mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.part }}
+          path: out/${{ env.SLUG }}/chunk_*.mp4
+
+  merge:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install FFmpeg, PyAV and the node packages
+        run: |
+          pip install -q imageio-ffmpeg==0.8.2 av==17.1.0
+          FF=$(python3 -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')
+          echo "AIQUEST_FFMPEG=$FF" >> "$GITHUB_ENV"
+          npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: out/${{ env.SLUG }}
+      - name: Sound, join, mix, finish
+        run: |
+          set -e
+          FF="$AIQUEST_FFMPEG"; D="out/$SLUG"
+          node scripts/story.mjs "$SLUG"
+          node scripts/render.mjs info "$SLUG"
+          node scripts/sound.mjs "$SLUG"
+          FRAMES=$(jq .frames "$D/story.json")
+          PARTS=$(ls "$D"/chunk_*.mp4 | wc -l); echo "$PARTS parts joined"
+          [ "$PARTS" = "${{ inputs.chunks || '20' }}" ] || { echo "a part is missing"; exit 1; }
+          ls "$D"/chunk_*.mp4 | sort | sed "s|^|file '$PWD/|;s|\$|'|" > "$D/list.txt"
+          "$FF" -v error -y -f concat -safe 0 -i "$D/list.txt" -c copy "$D/video_silent.mp4"
+          VOICE=""; for V in voice.wav voice.mp3 standin.wav; do [ -f "shorts/$SLUG/voice/$V" ] && { VOICE="shorts/$SLUG/voice/$V"; break; }; done
+          [ -n "$VOICE" ] || { echo "no voice file in shorts/$SLUG/voice/"; exit 1; }
+          SECS=$(python3 -c "print(round($FRAMES/60+0.1,3))")
+          "$FF" -v error -y -i "$VOICE" -i "$D/fx.wav" -filter_complex "[0:a]aresample=48000,aformat=channel_layouts=mono[v];[1:a]aresample=48000[f];[v][f]amix=inputs=2:normalize=0:duration=longest,apad,atrim=0:$SECS,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[m]" -map '[m]' -ac 2 "$D/mix.wav"
+          "$FF" -v error -y -i "$D/video_silent.mp4" -i "$D/mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$D/$SLUG.mp4"
+          python3 scripts/probe.py "$D/$SLUG.mp4"
+          for t in 3 19 25; do "$FF" -v error -y -ss $t -i "$D/$SLUG.mp4" -frames:v 1 -q:v 2 "$D/final_${t}s.jpg" || true; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final
+          path: |
+            out/${{ env.SLUG }}/${{ env.SLUG }}.mp4
+            out/${{ env.SLUG }}/final_*.jpg

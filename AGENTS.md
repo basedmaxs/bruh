@@ -10,7 +10,7 @@ labels on the parts that matter, the user's own voice and synthesised sound. 108
 **For anything about a short (ideas, the script, the voice, the scene, the checks, a render, a fix), read the skill
 first and follow it step by step:**
 
-- `.claude/skills/why-it-works-shorts/SKILL.md` (the same text is in `.agents/skills/why-it-works-shorts/SKILL.md`)
+- `.claude/skills/why-it-works-shorts/SKILL.md` (the same text is in `.agents/skills/why-it-works-shorts/SKILL.md` when that folder exists)
 - its `references/` folder: `writing.md`, `look.md`, `scene-api.md`
 
 **If the project is not installed yet** (`node run.mjs check` lists something as missing), read `INSTALL.md` and

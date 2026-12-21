@@ -75,3 +75,13 @@ zip, keeps what is theirs, and backs up every file it replaces.
    copy in `_backup/<date>/`), and show the user what you carried over.
 4. `node run.mjs setup`, then `node run.mjs check`: every line must say "found". Then `node run.mjs selfcheck <name>`
    for each of the user's shorts. Report the results.
+
+## Optional: render on GitHub Actions (no graphics card needed)
+
+A free GitHub runner has no graphics card, so one machine renders slowly. `.github/workflows/render.yml` splits the
+render into up to 20 parallel parts (about 6 minutes for the 32 s example instead of 10 to 30). It installs everything
+it needs by itself: Node 22, Python 3.12, FFmpeg (from pip, no apt) and the node packages; Chrome is already on the
+runner. Push this folder to a repository (the short's folder `shorts/<name>/` with its voice file must be committed;
+`out/` and `node_modules/` are not), open the Actions tab, choose "render", "Run workflow" and type the short's name.
+The finished mp4 is the artifact "final". Chrome's sandbox is switched off automatically when `CI` is set (or as root,
+or with `NO_SANDBOX=1`), because it cannot start on these runners.

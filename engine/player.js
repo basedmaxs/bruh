@@ -28,6 +28,7 @@ if (!scene || typeof scene.pose !== 'function') throw Error('scene.js: build() m
 // surface direction jumps (silhouettes, folds, seams), about 2-3 px wide at 1080. A scene can tune it:
 // return {look: {ink: 3.4, inkColor: '#1d2030', toon: true, normalEdge: 0.28, depthEdge: 0.012}}.
 const look = Object.assign({ink: 3.4, inkColor: '#1d2030', toon: true, normalEdge: 0.28, depthEdge: 0.012}, scene.look || {})
+const toonPairs = [] // [original material, toon copy]: the scene animates the original, the toon copy is what is drawn
 if (look.toon) toonify(world)
 const ink = look.ink > 0 ? makeInk() : null
 
@@ -45,10 +46,25 @@ function toonify(root) {
       const t = new T.MeshToonMaterial({color: m.color, map: m.map, side: m.side, transparent: m.transparent, opacity: m.opacity, vertexColors: m.vertexColors, gradientMap: ramp})
       if (m.emissive) t.emissive.copy(m.emissive)
       made.set(m, t)
+      toonPairs.push([m, t])
       return t
     }
     o.material = Array.isArray(o.material) ? o.material.map(swap) : swap(o.material)
   })
+}
+function syncToon() {
+  for (const [m, t] of toonPairs) {
+    t.color.copy(m.color)
+    if (m.emissive) {
+      t.emissive.copy(m.emissive)
+      t.emissiveIntensity = m.emissiveIntensity ?? 1
+    }
+    t.opacity = m.opacity
+    if (t.transparent !== m.transparent) {
+      t.transparent = m.transparent
+      t.needsUpdate = true
+    }
+  }
 }
 function makeInk() {
   const size = [W, H]
@@ -139,6 +155,7 @@ function draw(f) {
   const t = f / fps
   camera.aspect = 9 / 16
   scene.pose(t, camera, f)
+  syncToon()
   camera.updateProjectionMatrix()
   drawWorld(camera)
   c.save()
@@ -202,12 +219,14 @@ window.frame = (f, format = 'png') => {
   return canvas.toDataURL('image/' + format, 0.92).split(',')[1]
 }
 // Pose the whole short and report what is wrong. Never draws captions over the check.
+const SOUND_TYPES = ['tick', 'click', 'pop', 'thud', 'whoosh', 'sweep', 'ding', 'chime', 'zip', 'splash', 'crack', 'rumble', 'boing', 'buzz', 'rise'] // same list as scripts/sound.mjs
 window.selfcheck = (every = 0.25) => {
   const problems = [], still = []
   c.font = '84px Speech'
   for (const [a, , text] of story.captions) if (c.measureText(text).width > 925) problems.push(`caption at ${(a / fps).toFixed(2)} s is too wide: "${text}" (split it into one word)`)
   for (const s of sounds) {
     if (!Array.isArray(s) || !Number.isFinite(s[0]) || typeof s[1] !== 'string') problems.push(`a sound is not [seconds, "type", gain]: ${JSON.stringify(s)}`)
+    else if (!SOUND_TYPES.includes(s[1])) problems.push(`sound "${s[1]}" is not a known effect (it would be silent): use ${SOUND_TYPES.join(' ')}`)
     else if (s[0] < 0 || s[0] >= story.frames / fps) problems.push(`sound "${s[1]}" at ${s[0].toFixed(2)} s is outside the short`)
   }
   // Filtered-noise effects turn into a sandy hiss when they repeat: at most 4 in a short up to 40 s, one more for

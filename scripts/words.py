@@ -13,11 +13,11 @@ subprocess.run([need(), "-v", "error", "-y", "-i", audio, "-ac", "1", "-ar", "16
 # language the multilingual small model. WHISPER_MODEL still overrides the model (e.g. medium for harder audio).
 name = models.speech_model_name(os.environ.get("WHISPER_MODEL"))
 m = models.whisper(name)
-segs, _ = m.transcribe(wav, word_timestamps=True, vad_filter=False, language=models.speech_language(name))
+segs, _ = m.transcribe(wav, word_timestamps=True, vad_filter=False, condition_on_previous_text=False, beam_size=5, language=models.speech_language(name))
 heard = [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
 os.remove(wav)
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
-lines = [l.strip() for l in open(script, encoding="utf-8") if l.strip()]
+lines = [l.strip() for l in open(script, encoding="utf-8-sig") if l.strip() and not l.strip().startswith("#")]
 words = []
 for li, l in enumerate(lines):
     for w in l.split():

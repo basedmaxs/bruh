@@ -128,7 +128,7 @@ def whisper(override=None):
         try:
             from faster_whisper import WhisperModel
         except Exception:
-            sys.exit('The speech-to-text package is not installed. Run: node run.mjs setup --voice')
+            sys.exit('The speech-to-text package is not installed. Run: node run.mjs setup')
         print(f'loading the speech model "{name}" (downloaded on first use, {SPEECH_BYTES / 1e6:.0f} MB)', flush=True)
         kw = {'download_root': speech_dir()} if speech_dir() else {}
         _SPEECH[name] = WhisperModel(name, device='cpu', compute_type='int8', **kw)
