@@ -1,0 +1,34 @@
+name: quick
+on: [push]
+permissions:
+  contents: write
+env:
+  CI: 'true'
+defaults:
+  run:
+    shell: bash
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: run
+        continue-on-error: true
+        run: |
+          mkdir -p out results; exec > >(tee -a results/quick.txt) 2>&1
+          set +e
+          node run.mjs setup | tail -3
+          echo "### selfcheck"; node run.mjs selfcheck lock
+          echo "### review (stills path, real Chrome)"; node run.mjs review lock
+          cp out/lock/REVIEW_PACK.md out/lock/review.json out/lock/review_sheet*.jpg results/ 2>/dev/null
+          cp out/lock/r_8.00s_f480.jpg out/lock/r_10.00s_f600.jpg results/ 2>/dev/null
+          ls results
+      - if: always()
+        run: |
+          cd results && git init -q -b results-quick && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm r
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" results-quick
