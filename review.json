@@ -1,0 +1,398 @@
+[
+ {
+  "t": 0.0,
+  "frame": 0,
+  "file": "out/lock/r_0.00s_f0.jpg",
+  "diff": null,
+  "flags": [],
+  "line": "",
+  "caption": ""
+ },
+ {
+  "t": 1.0,
+  "frame": 60,
+  "file": "out/lock/r_1.00s_f60.jpg",
+  "diff": 0.06474155773420479,
+  "flags": [],
+  "line": "If you keep your door shut with only a spring latch, a credit card slides it open.",
+  "caption": "keep your"
+ },
+ {
+  "t": 2.0,
+  "frame": 120,
+  "file": "out/lock/r_2.00s_f120.jpg",
+  "diff": 0.08513425925925926,
+  "flags": [],
+  "line": "If you keep your door shut with only a spring latch, a credit card slides it open.",
+  "caption": "shut with"
+ },
+ {
+  "t": 3.0,
+  "frame": 180,
+  "file": "out/lock/r_3.00s_f180.jpg",
+  "diff": 0.300795751633987,
+  "flags": [],
+  "line": "If you keep your door shut with only a spring latch, a credit card slides it open.",
+  "caption": "latch a"
+ },
+ {
+  "t": 4.0,
+  "frame": 240,
+  "file": "out/lock/r_4.00s_f240.jpg",
+  "diff": 0.052850217864923756,
+  "flags": [],
+  "line": "If you keep your door shut with only a spring latch, a credit card slides it open.",
+  "caption": "slides it"
+ },
+ {
+  "t": 5.0,
+  "frame": 300,
+  "file": "out/lock/r_5.00s_f300.jpg",
+  "diff": 0.30409150326797385,
+  "flags": [],
+  "line": "",
+  "caption": "open"
+ },
+ {
+  "t": 6.0,
+  "frame": 360,
+  "file": "out/lock/r_6.00s_f360.jpg",
+  "diff": 0.28711928104575163,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "add a"
+ },
+ {
+  "t": 7.0,
+  "frame": 420,
+  "file": "out/lock/r_7.00s_f420.jpg",
+  "diff": 0.04939760348583878,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "spins and"
+ },
+ {
+  "t": 8.0,
+  "frame": 480,
+  "file": "out/lock/r_8.00s_f480.jpg",
+  "diff": 0.03465359477124183,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "that follows"
+ },
+ {
+  "t": 9.0,
+  "frame": 540,
+  "file": "out/lock/r_9.00s_f540.jpg",
+  "diff": 0.053484749455337696,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "it but"
+ },
+ {
+  "t": 10.0,
+  "frame": 600,
+  "file": "out/lock/r_10.00s_f600.jpg",
+  "diff": 0.03968164488017429,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "screwdriver"
+ },
+ {
+  "t": 11.0,
+  "frame": 660,
+  "file": "out/lock/r_11.00s_f660.jpg",
+  "diff": 0.042994553376906317,
+  "flags": [],
+  "line": "So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.",
+  "caption": "too"
+ },
+ {
+  "t": 12.0,
+  "frame": 720,
+  "file": "out/lock/r_12.00s_f720.jpg",
+  "diff": 0.1895563725490196,
+  "flags": [],
+  "line": "So you drop a pin through the cylinder to block it.",
+  "caption": "drop a"
+ },
+ {
+  "t": 13.0,
+  "frame": 780,
+  "file": "out/lock/r_13.00s_f780.jpg",
+  "diff": 0.030229575163398692,
+  "flags": [],
+  "line": "So you drop a pin through the cylinder to block it.",
+  "caption": "cylinder to"
+ },
+ {
+  "t": 14.0,
+  "frame": 840,
+  "file": "out/lock/r_14.00s_f840.jpg",
+  "diff": 0.04565168845315904,
+  "flags": [],
+  "line": "",
+  "caption": "block it"
+ },
+ {
+  "t": 15.0,
+  "frame": 900,
+  "file": "out/lock/r_15.00s_f900.jpg",
+  "diff": 0.12452096949891069,
+  "flags": [],
+  "line": "Now even the right key can't push that pin out of the way, so you cut the pin in two.",
+  "caption": "the right"
+ },
+ {
+  "t": 16.0,
+  "frame": 960,
+  "file": "out/lock/r_16.00s_f960.jpg",
+  "diff": 0.0746985294117647,
+  "flags": [],
+  "line": "Now even the right key can't push that pin out of the way, so you cut the pin in two.",
+  "caption": "push that"
+ },
+ {
+  "t": 17.0,
+  "frame": 1020,
+  "file": "out/lock/r_17.00s_f1020.jpg",
+  "diff": 0.06721132897603485,
+  "flags": [],
+  "line": "Now even the right key can't push that pin out of the way, so you cut the pin in two.",
+  "caption": "of the"
+ },
+ {
+  "t": 18.0,
+  "frame": 1080,
+  "file": "out/lock/r_18.00s_f1080.jpg",
+  "diff": 0.20528730936819176,
+  "flags": [],
+  "line": "Now even the right key can't push that pin out of the way, so you cut the pin in two.",
+  "caption": "the pin"
+ },
+ {
+  "t": 19.0,
+  "frame": 1140,
+  "file": "out/lock/r_19.00s_f1140.jpg",
+  "diff": 0.006375544662309367,
+  "flags": [],
+  "line": "",
+  "caption": "in two"
+ },
+ {
+  "t": 20.0,
+  "frame": 1200,
+  "file": "out/lock/r_20.00s_f1200.jpg",
+  "diff": 0.1821933551198257,
+  "flags": [],
+  "line": "That's the shear line.",
+  "caption": "line"
+ },
+ {
+  "t": 21.0,
+  "frame": 1260,
+  "file": "out/lock/r_21.00s_f1260.jpg",
+  "diff": 0.0031661220043572988,
+  "flags": [],
+  "line": "Lift the cut to exactly there, and the cylinder turns.",
+  "caption": "lift the"
+ },
+ {
+  "t": 22.0,
+  "frame": 1320,
+  "file": "out/lock/r_22.00s_f1320.jpg",
+  "diff": 0.06503404139433551,
+  "flags": [],
+  "line": "Lift the cut to exactly there, and the cylinder turns.",
+  "caption": "there and"
+ },
+ {
+  "t": 23.0,
+  "frame": 1380,
+  "file": "out/lock/r_23.00s_f1380.jpg",
+  "diff": 0.09713861655773419,
+  "flags": [],
+  "line": "Lift the cut to exactly there, and the cylinder turns.",
+  "caption": "the cylinder"
+ },
+ {
+  "t": 24.0,
+  "frame": 1440,
+  "file": "out/lock/r_24.00s_f1440.jpg",
+  "diff": 0.016066176470588233,
+  "flags": [],
+  "line": "A small spring on top pushes the pins back down when the key leaves.",
+  "caption": "a small"
+ },
+ {
+  "t": 25.0,
+  "frame": 1500,
+  "file": "out/lock/r_25.00s_f1500.jpg",
+  "diff": 0.1639436274509804,
+  "flags": [],
+  "line": "A small spring on top pushes the pins back down when the key leaves.",
+  "caption": "top"
+ },
+ {
+  "t": 26.0,
+  "frame": 1560,
+  "file": "out/lock/r_26.00s_f1560.jpg",
+  "diff": 0.009298202614379086,
+  "flags": [],
+  "line": "A small spring on top pushes the pins back down when the key leaves.",
+  "caption": "pins"
+ },
+ {
+  "t": 27.0,
+  "frame": 1620,
+  "file": "out/lock/r_27.00s_f1620.jpg",
+  "diff": 0.07437445533769063,
+  "flags": [],
+  "line": "A small spring on top pushes the pins back down when the key leaves.",
+  "caption": "when the"
+ },
+ {
+  "t": 28.0,
+  "frame": 1680,
+  "file": "out/lock/r_28.00s_f1680.jpg",
+  "diff": 0.09689842047930283,
+  "flags": [],
+  "line": "",
+  "caption": "leaves"
+ },
+ {
+  "t": 29.0,
+  "frame": 1740,
+  "file": "out/lock/r_29.00s_f1740.jpg",
+  "diff": 0.054469498910675374,
+  "flags": [],
+  "line": "But one pin is easy to guess, so you add five, each a different height.",
+  "caption": "easy to"
+ },
+ {
+  "t": 30.0,
+  "frame": 1800,
+  "file": "out/lock/r_30.00s_f1800.jpg",
+  "diff": 0.003492102396514161,
+  "flags": [],
+  "line": "But one pin is easy to guess, so you add five, each a different height.",
+  "caption": "you add"
+ },
+ {
+  "t": 31.0,
+  "frame": 1860,
+  "file": "out/lock/r_31.00s_f1860.jpg",
+  "diff": 0.04251606753812636,
+  "flags": [],
+  "line": "But one pin is easy to guess, so you add five, each a different height.",
+  "caption": "each a"
+ },
+ {
+  "t": 32.0,
+  "frame": 1920,
+  "file": "out/lock/r_32.00s_f1920.jpg",
+  "diff": 0.02003322440087146,
+  "flags": [],
+  "line": "But one pin is easy to guess, so you add five, each a different height.",
+  "caption": "height"
+ },
+ {
+  "t": 33.0,
+  "frame": 1980,
+  "file": "out/lock/r_33.00s_f1980.jpg",
+  "diff": 0.008668572984749457,
+  "flags": [],
+  "line": "Now a key with five different cuts lifts every pin to the line at once.",
+  "caption": "key with"
+ },
+ {
+  "t": 34.0,
+  "frame": 2040,
+  "file": "out/lock/r_34.00s_f2040.jpg",
+  "diff": 0.11195288671023965,
+  "flags": [],
+  "line": "Now a key with five different cuts lifts every pin to the line at once.",
+  "caption": "different"
+ },
+ {
+  "t": 35.0,
+  "frame": 2100,
+  "file": "out/lock/r_35.00s_f2100.jpg",
+  "diff": 0.12374264705882354,
+  "flags": [],
+  "line": "Now a key with five different cuts lifts every pin to the line at once.",
+  "caption": "every pin"
+ },
+ {
+  "t": 36.0,
+  "frame": 2160,
+  "file": "out/lock/r_36.00s_f2160.jpg",
+  "diff": 0.12555092592592593,
+  "flags": [],
+  "line": "Now a key with five different cuts lifts every pin to the line at once.",
+  "caption": "line at"
+ },
+ {
+  "t": 37.0,
+  "frame": 2220,
+  "file": "out/lock/r_37.00s_f2220.jpg",
+  "diff": 0.042622276688453156,
+  "flags": [],
+  "line": "Any other key leaves a pin sticking across it, and the cylinder stays shut.",
+  "caption": "any"
+ },
+ {
+  "t": 38.0,
+  "frame": 2280,
+  "file": "out/lock/r_38.00s_f2280.jpg",
+  "diff": 0.10439624183006535,
+  "flags": [],
+  "line": "Any other key leaves a pin sticking across it, and the cylinder stays shut.",
+  "caption": "leaves a"
+ },
+ {
+  "t": 39.0,
+  "frame": 2340,
+  "file": "out/lock/r_39.00s_f2340.jpg",
+  "diff": 0.18674564270152505,
+  "flags": [],
+  "line": "Any other key leaves a pin sticking across it, and the cylinder stays shut.",
+  "caption": "across it"
+ },
+ {
+  "t": 40.0,
+  "frame": 2400,
+  "file": "out/lock/r_40.00s_f2400.jpg",
+  "diff": 0.0026895424836601307,
+  "flags": [],
+  "line": "Any other key leaves a pin sticking across it, and the cylinder stays shut.",
+  "caption": "cylinder"
+ },
+ {
+  "t": 41.0,
+  "frame": 2460,
+  "file": "out/lock/r_41.00s_f2460.jpg",
+  "diff": 0.002573257080610022,
+  "flags": [],
+  "line": "",
+  "caption": "shut"
+ },
+ {
+  "t": 42.0,
+  "frame": 2520,
+  "file": "out/lock/r_42.00s_f2520.jpg",
+  "diff": 0.2852990196078431,
+  "flags": [],
+  "line": "That's how a lock knows its key.",
+  "caption": "a lock"
+ },
+ {
+  "t": 43.0,
+  "frame": 2580,
+  "file": "out/lock/r_43.00s_f2580.jpg",
+  "diff": 0.08523720043572985,
+  "flags": [],
+  "line": "",
+  "caption": "key"
+ }
+]

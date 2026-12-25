@@ -1,0 +1,22 @@
+CHECK_JSON {"ok":true,"missing":[],"optional":["Speech model that times a recording (about 500 MB, English small.en or multilingual small)","Stand-in voice (338 MB)"]}
+
+SETUP DONE
+### selfcheck
+STORY: 2639 frames (43.983 s), 146 words, 90 caption groups, stand-in voice.
+SELF-CHECK: 0 problems.
+### review (stills path, real Chrome)
+STORY: 2639 frames (43.983 s), 146 words, 90 caption groups, stand-in voice.
+STORY: 2639 frames (43.983 s), 146 words, 90 caption groups, stand-in voice.
+STILLS DONE: 44 stills (out/lock/r_<seconds>s_f<frame>.jpg)
+REVIEW PACK READY: out/lock/REVIEW_PACK.md, 6 sheets (out/lock/review_sheet1.jpg, out/lock/review_sheet2.jpg, out/lock/review_sheet3.jpg, out/lock/review_sheet4.jpg, out/lock/review_sheet5.jpg, out/lock/review_sheet6.jpg), 44 pictures, 0 hints
+REVIEW_PACK.md
+quick.txt
+r_10.00s_f600.jpg
+r_8.00s_f480.jpg
+review.json
+review_sheet1.jpg
+review_sheet2.jpg
+review_sheet3.jpg
+review_sheet4.jpg
+review_sheet5.jpg
+review_sheet6.jpg
