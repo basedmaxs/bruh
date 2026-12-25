@@ -1,0 +1,11 @@
+If you keep your door shut with only a spring latch, a credit card slides it open.
+So you add a cylinder that spins, and a bolt that follows it, but any screwdriver spins it too.
+So you drop a pin through the cylinder to block it.
+Now even the right key can't push that pin out of the way, so you cut the pin in two.
+That's the shear line.
+Lift the cut to exactly there, and the cylinder turns.
+A small spring on top pushes the pins back down when the key leaves.
+But one pin is easy to guess, so you add five, each a different height.
+Now a key with five different cuts lifts every pin to the line at once.
+Any other key leaves a pin sticking across it, and the cylinder stays shut.
+That's how a lock knows its key.
